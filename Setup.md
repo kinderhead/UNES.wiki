@@ -26,3 +26,7 @@ int main(int argc, const char** argv) {
 ```
 
 UltraNES tries to be as close to the original as possible while not making it too difficult to use. If you are not sure exactly what a function does or how to do something, then check out the [Nesdev wiki](https://www.nesdev.org/wiki/Nesdev_Wiki). There's a good chance that you'll find what you're looking for there. You can also check out the documentation [here](https://kinderhead.github.io/UNES/files.html).
+
+## Further steps
+
+If you plan to follow along with these tutorials, then you might need the Super Mario Bros. CHR-ROM data. Go to [this](https://github.com/kinderhead/UNES#examples) section in the README for steps in extracting it. You could instead use your own or another.
