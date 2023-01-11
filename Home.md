@@ -1,1 +1,1 @@
-Welcome to the UNES wiki!
+Welcome to the UltraNES wiki!
