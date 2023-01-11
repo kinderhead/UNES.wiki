@@ -1,2 +1,2 @@
 * Tutorials
-  * [Setup](Setup.md)
+  * [[Setup]]
