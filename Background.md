@@ -1,5 +1,7 @@
 # Backgrounds
 
+In the default configuration, UNES stores a background of dimensions 64x60. Enough for 4 screens of data. The original NES only had room for 2 and had an option for them being vertical or horizontal.
+
 Make sure you have obtained the Super Mario Bros. CHR-ROM. First we have to load the tile data.
 
 Create a buffer to hold the data.
@@ -43,4 +45,24 @@ The above clears the screen to an empty tile. Normally the background and OAM ge
 unes_set_background_color(0x22);
 ```
 
-WIP
+Now tiles can be placed.
+``` c
+unes_set_bg_tile_alt(256 + 0x45, 0, 1, 1);
+unes_set_bg_tile_alt(256 + 0x45, 0, 2, 1);
+unes_set_bg_tile_alt(256 + 0x47, 0, 1, 2);
+unes_set_bg_tile_alt(256 + 0x47, 0, 2, 2);
+```
+
+`unes_set_bg_tile_alt` is used instead of `unes_set_bg_tile` because creating a struct in C requires extra syntax, so `unes_set_bg_tile_alt` is shorter.
+
+If you run the program you should see the classic brick block.
+
+To scroll the screen, all you have to do is call `unes_set_scroll`. Negative values are supported. It automatically wraps the screen when needed. To prevent unwanted overflows if the screen scrolls infinitely, call `unes_get_scroll` somewhere to reset your variables. Example:
+
+``` c
+unes_set_scroll(x, y);
+...
+unes_get_scroll(&x, &y);
+```
+
+`unes_get_scroll` will always return the smallest possible representation of the scroll.
